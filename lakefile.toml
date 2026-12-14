@@ -1,0 +1,25 @@
+name = "automatic-coherence"
+defaultTargets = ["Challenge", "Solution"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "56a005855ea17e0b0958f73ec801ae140b0a1679"
+
+[[lean_lib]]
+name = "AutomaticCoherence"
+globs = ["AutomaticCoherence.*"]
+
+[[lean_lib]]
+name = "NaturalCoherence"
+globs = ["NaturalCoherence.*"]
+
+[[lean_lib]]
+name = "PaperProofs"
+roots = ["Agreement", "Aligned", "AllProofs", "Arrows", "AutDisc", "BasedResult", "Canonical", "Cells", "CheckFaces", "Cocycle", "Comparison", "Completion", "Compress", "ConeIso", "Consequences", "Constant", "Contradiction", "Coordinates", "CorePi", "CoreRead", "Cosk", "Cut", "Cylinder", "Decor", "Defects", "Descent", "DiscLoop", "DiscreteTarget", "Endpoint", "ExactGroup", "ExactObstruction", "Exclude", "Extras", "Family", "Fan", "Fix", "FlatLoops", "FrontDefect", "FrontDefinitions", "FullDisc", "FullPair", "Gauge", "GaugeCoherence", "Good", "Groups", "Higher", "HoSquare", "Independent", "Index", "IndexedPair", "InputTransfer", "Labels", "LeftMap", "LeftPentagon", "LiftIso", "LocalEquiv", "Localized", "LoopAut", "LoopClasses", "LoopEdges", "LoopIso", "LoopTransport", "Marked", "MoreRecipes", "Move", "Multiplication", "Nested", "Obstruction", "OpenDiamond", "OrderCases", "Origins", "PairSimple", "PairTransfer", "PaperDefinitions", "Perms", "Pinch", "PinchedEdges", "PinchedRep", "PinchedTetra", "PointedGroups", "Positive", "PrivateBase", "Product", "Radial", "RangeS", "Read", "RecipesAudit", "Recover", "Retag", "SelHom", "Select", "Self", "ShellIso", "Skeleton", "Slice", "SphereGroups", "SplitClasses", "Stick", "Strict", "StructuralWitness", "Sweep", "TensorLoops", "Triangle", "TripleMap", "Trivial", "Twin", "UnitBridge", "Word"]
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"
