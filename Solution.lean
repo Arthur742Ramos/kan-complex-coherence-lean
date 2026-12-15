@@ -53,8 +53,14 @@ end Paper.Front
 namespace Paper.Front
 open HigherLambdaModel.Lambda.ExtensionalKan
 
-/-- R08–13. Both faces use the precise chosen horns above, for every choice,
-including choices sensitive to the otherwise unused facets. -/
+/-- R08–13. There exist a recipe family `R` and families of tetrahedra `M` and `P`, for the
+mixed-whiskering diagram and the pentagon front face respectively, whose ordered faces are
+prescribed relative to the chosen-horn recipe `R K`; and every `Strict` map preserves the
+supplied families `M` and `P` exactly. The recipe operations appearing in these faces are
+given by the explicit chosen-horn equations of `Recipe`, for every filler function, including
+ones sensitive to the otherwise unused facets. The witness tetrahedra are only required to have
+the prescribed faces: no chosen-filler equation is imposed on `M` or `P` themselves, they are
+not asserted to be unique, and no naturality under arbitrary (non-`Strict`) maps is asserted. -/
 theorem witnesses :
     ∃ (R : ∀ K, Recipe K)
       (M : ∀ (K : KanComplex) {a b c d}, K.PathSpace a b → ∀ {q t : K.PathSpace b c},

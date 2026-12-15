@@ -8,9 +8,13 @@ project:
     2-cells, whiskerings, associator) are defined by explicitly ordered chosen-horn equations.
     For every such recipe, chosen unitors exist, and all bigroupoid axioms (pentagon, triangle,
     interchange, naturality, invertibility) hold up to Equal3. Equal3 identifies parallel
-    2-cells by one 3-simplex with degenerate outer faces (Paper.Front.bigroupoid). For the
-    mixed-whiskering square and the pentagon front face there are explicit witness 3-simplices
-    that every filler-preserving (strict) map preserves on the nose (Paper.Front.witnesses).
+    2-cells by one 3-simplex with degenerate outer faces (Paper.Front.bigroupoid). There exist
+    families of tetrahedra M and P, for the mixed-whiskering diagram and the pentagon front
+    face respectively, with prescribed ordered faces relative to the chosen-horn recipe, and
+    every filler-preserving (strict) map preserves the supplied families exactly
+    (Paper.Front.witnesses). The chosen-horn formulas are explicit for the recipe operations
+    appearing in the faces. No chosen-filler equation is imposed on the witnesses themselves,
+    and neither uniqueness nor naturality under arbitrary maps is asserted.
     Paper.Front.unique shows that the hypotheses are non-vacuous and determined: a recipe exists
     for every native Kan complex, it is unique, and unitors are unique. Paper.Front.shells is a
     fixed-shell comparison lemma for Equal3. Paper.horns, stated for Mathlib's ordinary simplicial
@@ -145,14 +149,17 @@ automation:
   notes: >-
     Challenge.lean contains exactly five intentional theorem holes, and Solution.lean supplies
     the proofs. The checks below apply to the proof inputs listed in SHA256SUMS. Those inputs are
-    identical at commits b9d9cfb and 8b70dab and in every later documentation-only commit of
-    this revision. At 8b70dab, a maintainer-dispatched hosted Palomar preflight
-    (palomar-standard-v1, pipeline e54accd) passed. It is a predictive mechanical check, not a
+    identical at commits b9d9cfb, 8b70dab and 7dd4818. The present documentation revision
+    updates doc comments in Challenge.lean and Solution.lean (no statement, definition or proof
+    changes). None of the checks below has been re-run on it. At 8b70dab,
+    a maintainer-dispatched hosted Palomar preflight (palomar-standard-v1, pipeline e54accd) passed. It is a predictive mechanical check, not a
     protected verification, and it covers no rendering and no editorial review. At b9d9cfb, the
     official lake comparator passed locally (bubblewrap sandbox) in export, paranoid and full
     mode, with local constant comparison, axiom audit and kernel replay. Palomar's protected
     mechanical verification and rendering passed only for the different 27-target base commit
-    8c2b34d. Protected verification of this snapshot has not been run.
+    8c2b34d. For the earlier five-target snapshot 4a72bff, protected verification and Challenge
+    rendering passed; editorial review requested narrower witness wording and nothing was
+    registered. Protected verification of the present snapshot has not been run.
 
 fidelity:
   divergences: >-
@@ -171,12 +178,14 @@ review:
   reviewers: ["Arthur Freitas Ramos"]
   notes: >-
     The automated Palomar editorial review of the 27-target base was followed. The selection was
-    narrowed to the chosen-horn coherence and strict witness results and their immediately
+    narrowed to the chosen-horn coherence and strictly preserved witness families and their immediately
     connected statements, and related work was added as background. A Claude Code session
     audited the five statements against the base: the four retained statements are
     byte-identical, and Paper.Front.unique is new. An independent AI-assisted review then found
-    documentation issues, which were corrected without changing any proof input. This is not
-    external human review.
+    documentation issues, which were corrected without changing any proof input. A later
+    fidelity pass reworded the description of Paper.Front.witnesses, including its doc comment
+    in Challenge.lean, as existence of strictly preserved witness families. This is not external
+    human review.
 
 alignment:
   namespace: "Paper"
@@ -185,7 +194,7 @@ alignment:
       lean: "Paper.Front.bigroupoid"
       module: "Challenge.lean / Solution.lean"
       status: "proved"
-    - source: "Strict witness 3-simplices (obligations R08-R13)"
+    - source: "Existence of strictly preserved witness tetrahedra with prescribed faces (obligations R08-R13)"
       lean: "Paper.Front.witnesses"
       module: "Challenge.lean / Solution.lean"
       status: "proved"

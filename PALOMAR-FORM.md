@@ -17,9 +17,9 @@ revision. Palomar protected verification of this snapshot has not been run.
 | Permitted axioms | `propext`, `Quot.sound`, `Classical.choice` |
 | Number of targets | 5 |
 | Metadata file | `formalization.yaml` (schema v0.4) |
-| Proof-input manifest | `SHA256SUMS`: 727 files, sha256 `b45c488541bd3882df25030c6a6cb3eb7a79b6f8ccd6bbd12094dbf58b0c62e4` |
-| Challenge.lean sha256 | `26bbee09d0971f41323390abca68d2cd24f9f89ed8ac5b1674c2a5119480fd74` (287 lines, 16766 bytes) |
-| Solution.lean sha256 | `357651ac710a491e1016b3eb650a636b4986db2bccecb3eeb6e901057bd1ebdd` |
+| Proof-input manifest | `SHA256SUMS`: 727 files, SHA-256 `19973458d05845150048516a6829486bc8d3246ee23c9fd613667ba59ae67cb3` |
+| Challenge.lean sha256 | `04c9bd54ea52bc1a43d31bb0292c04f24ec721a354f0175465f980a7f8693572` |
+| Solution.lean sha256 | `2ad9368598d02f317be630dac8c1c300368c9e45cc36e80e28cab605eba5e030` |
 | comparator.json sha256 | `e300988bd5752582f287c609845c3395a44287d47147342993b3b5146e86eb9b` |
 
 The commit to submit is the commit that contains this file. It is given in the pull request, because
@@ -34,14 +34,22 @@ a file cannot record the hash of the commit that contains it.
 5. `Paper.horns`
 
 `witnesses`, `bigroupoid`, `shells` and `horns` are byte-identical to their statements at base
-commit `8c2b34d`. The native definitions they use are also byte-identical. `unique` is new.
+commit `8c2b34d`. The native definitions they use are also byte-identical. `unique` is new. The
+present revision rewrites only doc comments in the Lean files; all statement text is unchanged.
+
+`witnesses` asserts the existence of families of tetrahedra `M` and `P`, for the mixed-whiskering
+diagram and the pentagon front face respectively, with prescribed ordered faces relative to the
+chosen-horn recipe, and that strict filler-preserving maps preserve the supplied families exactly.
+The chosen-horn formulas are explicit for the recipe operations appearing in the faces. No
+chosen-filler equation is imposed on `M` or `P` themselves, and neither uniqueness nor naturality
+under arbitrary maps is asserted.
 
 ## Which commit each check applies to
 
-Every check below applies to the **proof inputs**: the 727 files listed in `SHA256SUMS`, whose
-hashes are given above. The proof inputs are identical at `b9d9cfb`, at `8b70dab` and at every
-later commit of this revision. Those later commits change only `README.md`, `formalization.yaml`
-and `PALOMAR-FORM.md`, which `SHA256SUMS` does not cover.
+Every check below applies to the **proof inputs**: the 727 files tracked in `SHA256SUMS`, as they stood at the stated commit. The proof inputs are identical at `b9d9cfb`, `8b70dab` and
+`7dd4818`. The commits between them change only `README.md`, `formalization.yaml` and
+`PALOMAR-FORM.md`, which `SHA256SUMS` does not cover. The present revision changes doc comments in `Challenge.lean` and `Solution.lean`, both proof inputs. No statement, definition or
+proof changes, but none of the checks below has been re-run on it.
 
 ## Hosted Palomar preflight, at `8b70dab` (passed; not a protected verification)
 
@@ -90,8 +98,8 @@ The exports have these hashes:
 - Textual hygiene checks passed, and all 7 negative fixtures were rejected.
 - Palomar's own Lean source-requirements inspection (pipeline commit `e54accd`) reports no issues.
 - Palomar's own `formalization.yaml` loader (pipeline commit `e54accd`) accepts the revised
-  metadata. It was re-run on this documentation revision, with one `formalizes` source and three
-  `background` sources.
+  metadata. It was re-run on the earlier documentation revision, with one `formalizes` source and
+  three `background` sources. It has not been re-run on the present revision.
 
 **Challenge rendering** (local reproduction of the render pipeline's core steps):
 
@@ -132,6 +140,8 @@ The exports have these hashes:
 For every native Kan complex with chosen horn fillers, the path operations given by explicitly
 ordered chosen-horn equations admit chosen unitors and satisfy all bigroupoid axioms up to Equal3,
 the identification of parallel 2-cells by one 3-simplex with degenerate outer faces. These
-operations exist and are unique, which shows the hypotheses are not vacuous. The
-mixed-whiskering square and the pentagon front face have explicit witness 3-simplices that every
-filler-preserving (strict) map preserves on the nose.
+operations exist and are unique, which shows the hypotheses are not vacuous. For the
+mixed-whiskering diagram and the pentagon front face there exist witness tetrahedra with
+prescribed faces relative to these operations, and every filler-preserving (strict) map preserves
+the supplied witness families exactly; the witnesses are not asserted to be chosen fillers,
+unique, or natural under arbitrary maps.

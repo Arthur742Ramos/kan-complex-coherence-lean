@@ -26,10 +26,15 @@ equations are collected in `Recipe K`. Then:
      This covers the pentagon, the triangle identity, interchange, naturality of the unitors and
      associator, and functoriality of whiskering. 2-cells are invertible by the chosen inverse, and
      every edge is invertible up to 2-cells.
-2. **Strict witness formulas** (`Paper.Front.witnesses`). For every `K`, explicit 3-simplices display
-   the mixed-whiskering square and the pentagon front face by their faces. Every `Strict` map, one
-   that sends chosen fillers to chosen fillers, sends these 3-simplices to the corresponding
-   3-simplices on the nose.
+2. **Strictly preserved witness families** (`Paper.Front.witnesses`). There exist families of
+   tetrahedra `M` and `P`, for the mixed-whiskering diagram and the pentagon front face
+   respectively, with prescribed ordered faces relative to the chosen-horn recipe `R K`. Every
+   `Strict` map, one that sends chosen fillers to chosen fillers, preserves the supplied families
+   `M` and `P` exactly (on the nose).
+   - Explicit chosen-horn formulas are given for the recipe operations that appear in the faces
+     (`Recipe`). The witnesses themselves are only asserted to exist.
+   - The theorem imposes no chosen-filler equation on `M` or `P`, asserts no uniqueness of
+     them, and asserts no naturality under arbitrary maps of Kan complexes.
 3. **Non-vacuity and determinacy of the hypotheses** (`Paper.Front.unique`). For every `K`:
    - a `Recipe K` exists;
    - any two recipes are equal;
@@ -44,7 +49,7 @@ equations are collected in `Recipe K`. Then:
 5. **An illustration in Mathlib's setting** (`Paper.horns`). This statement is about Mathlib's ordinary
    simplicial sets and `SSet.KanComplex`, not about the native construction. A horn inclusion
    `Λ[n+1,i] ⟶ Δ[n+1]` has a filler natural under *every* map of Kan complexes (`Paper.Extends`)
-   iff `n = 0`. It illustrates why the native construction states naturality only for strict maps.
+   iff `n = 0`. It contrasts with the exact preservation under strict maps proved for the supplied native witness families.
    No selected result relates the two settings.
 
 ### The native setting, precisely
@@ -74,8 +79,9 @@ faces `p`, `q` and the degenerate edge. `Equal3 η θ` means that a single 3-sim
 - **Equality of 2-cell classes** is `Equal3`. The bigroupoid laws are not equalities of simplices.
   Each law is an identification by one 3-simplex with degenerate outer faces.
 - **Natural filler assertions**:
-  - Naturality is asserted only for strict maps, on the nose, for the explicit witness 3-simplices
-    (`witnesses`).
+  - Preservation is asserted only for strict maps, on the nose, and only for the witness families
+    `M` and `P` supplied by `witnesses`. These witnesses exist with prescribed faces. They are not
+    asserted to be chosen fillers or unique, and no naturality under arbitrary maps is asserted.
   - `horns` is an illustration in Mathlib's ordinary-horn setting.
 
 ## Background and related work
@@ -86,7 +92,8 @@ to obtain fixed compositions. What is checked here is narrower:
 
 - the stated chosen-horn formulas for the native construction;
 - the bigroupoid laws for exactly those operations, up to `Equal3`;
-- the explicit witness 3-simplices that strict maps preserve.
+- the existence of witness families, with prescribed faces, for the mixed-whiskering diagram and
+  the pentagon front face, which strict maps preserve exactly.
 
 No comparison theorem with any of the constructions below is stated or proved.
 
@@ -127,7 +134,7 @@ All five targets are stated in `Challenge.lean` and proved in `Solution.lean`.
 | Role | Target | Hypotheses |
 |---|---|---|
 | Coherence up to `Equal3`, including existence of unitors | `Paper.Front.bigroupoid` | Any native `K` and any `A : Recipe K`. The laws hold for every `u : Units K A`. |
-| Strict witness formulas | `Paper.Front.witnesses` | None (existential over a recipe family `R` and witness families `M`, `P`). Preservation is for `Strict` maps only. |
+| Existence of strictly preserved witness families | `Paper.Front.witnesses` | None (existential over a recipe family `R` and witness families `M`, `P` with prescribed faces). Preservation is for `Strict` maps only. No chosen-filler equation or uniqueness is asserted for `M`, `P`. |
 | Non-vacuity and determinacy of the recipe; uniqueness of unitors | `Paper.Front.unique` | Any native `K`. |
 | Comparison lemma for `Equal3` | `Paper.Front.shells` | Four ordered `Faces` hypotheses and `ι.simplex = ρ_t`. |
 | Illustration in Mathlib's ordinary-horn setting | `Paper.horns` | Mathlib simplicial sets, any `n` and `i`. |
@@ -174,7 +181,8 @@ are not Comparator targets and are not claimed:
 Each check below applies to the **proof inputs**: the 727 files listed in `SHA256SUMS`, which
 include `Challenge.lean`, `Solution.lean`, `comparator.json`, the lakefile, the manifest and the
 toolchain. Each check ran at the commit stated with it. The proof inputs are identical at `b9d9cfb`,
-`8b70dab` and every later commit of this revision, which change only documentation files.
+`8b70dab` and `7dd4818`. The present documentation revision changes doc comments in two proof inputs: `Challenge.lean` and `Solution.lean`. No statement, definition or proof changes.
+None of the checks below has been re-run on this revision.
 
 1. **Hosted Palomar preflight, at `8b70dab`: passed.** This is the maintainer-dispatched
    `palomar-preflight.yml` run, with profile `palomar-standard-v1` and pipeline `e54accd`. It is a
@@ -191,7 +199,10 @@ toolchain. Each check ran at the commit stated with it. The proof inputs are ide
 3. **Earlier protected Palomar verification, of a different snapshot.** Palomar's mechanical
    verification and Challenge rendering passed at the 27-target base `8c2b34d`. That run does not
    cover this snapshot.
-4. **Not run for this snapshot:** Palomar protected verification, protected rendering, editorial
+4. **Earlier five-target snapshot:** Protected mechanical verification and Challenge rendering
+   passed at `4a72bff`. Editorial review requested a narrower account of `Paper.Front.witnesses`.
+   That snapshot was not registered.
+5. **Not run for this snapshot:** Palomar protected verification, protected rendering, editorial
    review and registration.
 
 ## Build
