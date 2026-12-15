@@ -18,7 +18,7 @@ project:
     Paper.Front.unique shows that the hypotheses are non-vacuous and determined: a recipe exists
     for every native Kan complex, it is unique, and unitors are unique. Paper.Front.shells is a
     fixed-shell comparison lemma for Equal3. Paper.horns, stated for Mathlib's ordinary simplicial
-    sets, illustrates why naturality is stated only for strict maps. No novelty is claimed for
+    sets, provides a contrast; no formal relation to the native construction is stated. No novelty is claimed for
     the standard bigroupoid structure or for fixing fillers, and no comparison theorem with
     other constructions is stated. The five statements are given in a Mathlib-only Challenge.lean
     with readable definitions.
@@ -169,8 +169,8 @@ fidelity:
     Native horns carry facets at every index other than the missing one, including
     unconstrained indices beyond n+1. The uniqueness and strictness statements are relative to
     these conventions. Coherence laws are stated up to Equal3, not as equalities of simplices.
-    Naturality is claimed only for strict (chosen-filler preserving) maps. Paper.horns is a
-    statement about Mathlib's ordinary simplicial sets, not about the native construction. No
+    Exact preservation of the supplied witness families M and P is asserted only for strict
+    (chosen-filler preserving) maps. Paper.horns concerns Mathlib's ordinary simplicial sets. No
     selected statement relates native Kan complexes to Mathlib's SSet.KanComplex.
 
 review:

@@ -78,7 +78,7 @@ faces `p`, `q` and the degenerate edge. `Equal3 η θ` means that a single 3-sim
   Other horn orders or other choices of missing index are not covered.
 - **Equality of 2-cell classes** is `Equal3`. The bigroupoid laws are not equalities of simplices.
   Each law is an identification by one 3-simplex with degenerate outer faces.
-- **Natural filler assertions**:
+- **Preservation and naturality**:
   - Preservation is asserted only for strict maps, on the nose, and only for the witness families
     `M` and `P` supplied by `witnesses`. These witnesses exist with prescribed faces. They are not
     asserted to be chosen fillers or unique, and no naturality under arbitrary maps is asserted.
