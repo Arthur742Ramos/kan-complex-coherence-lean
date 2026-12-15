@@ -1,200 +1,211 @@
-# Automatic coherence for fixed-filler path structures on Kan complexes
+# Chosen-horn coherence for Kan complexes with chosen fillers
 
-A Lean 4 / Mathlib formalization with **27 Comparator targets** that are checked independently.
-`Challenge.lean` imports only Mathlib and states all 27 theorems with readable definitions. `Solution.lean`
-proves them. `comparator.json` selects exactly these 27 names and permits only the axioms `propext`,
+A Lean 4 / Mathlib formalization with **five Comparator targets**. `Challenge.lean` imports only
+Mathlib and states the five theorems with readable definitions. `Solution.lean` proves them.
+`comparator.json` selects exactly these five names and permits only the axioms `propext`,
 `Quot.sound` and `Classical.choice`.
 
 - Toolchain: `leanprover/lean4:v4.35.0`.
 - Mathlib: `56a005855ea17e0b0958f73ec801ae140b0a1679`. All 9 packages are pinned in `lake-manifest.json`.
 - Authors: Arthur Freitas Ramos, David Barros Hulak, Ruy de Queiroz.
 - Maintainer: Arthur Freitas Ramos.
-- License: MIT (`LICENSE`). One file is adapted from earlier Mathlib under Apache 2.0, as stated in its header
-  (`AutomaticCoherence/Compat/NNSimplex.lean`).
+- License: MIT (`LICENSE`). One file is adapted from earlier Mathlib under Apache 2.0, as stated in its
+  header (`AutomaticCoherence/Compat/NNSimplex.lean`).
 
-## Main result
+## The selected claim
 
-**For every native Kan complex with chosen horn fillers, the path operations defined by the specific
-ordered horns fixed in `Recipe` satisfy the bigroupoid laws, up to equality of 2-cell classes**
-(`Paper.Front.bigroupoid`).
+Fix a native Kan complex `K` with a chosen filler for every horn (defined below). Composition of
+paths, inverse and vertical composition of 2-cells, the two whiskerings and the associator are
+defined as chosen fillers of specific, explicitly ordered horns, or faces of such fillers. These
+equations are collected in `Recipe K`. Then:
 
-The setting is a *native* Kan complex `K`. It is a simplicial set given by face and degeneracy functions.
-It comes with a fixed filler function `K.fill` for every horn, together with its specification `fill_spec`.
-These are called the chosen fillers. Paths are 1-simplices with fixed endpoints (`PathSpace`). 2-cells
-`Path2 p q` are 2-simplices with faces `p`, `q` and the degenerate edge.
+1. **Coherence up to `Equal3`** (`Paper.Front.bigroupoid`). For every `A : Recipe K`, the statement
+   has two parts:
+   - **Unitors exist:** `Nonempty (Units K A)`. This existence statement is part of `bigroupoid`.
+   - **The laws hold:** for every choice of unitors, every bicategory axiom holds up to `Equal3`.
+     This covers the pentagon, the triangle identity, interchange, naturality of the unitors and
+     associator, and functoriality of whiskering. 2-cells are invertible by the chosen inverse, and
+     every edge is invertible up to 2-cells.
+2. **Strict witness formulas** (`Paper.Front.witnesses`). For every `K`, explicit 3-simplices display
+   the mixed-whiskering square and the pentagon front face by their faces. Every `Strict` map, one
+   that sends chosen fillers to chosen fillers, sends these 3-simplices to the corresponding
+   3-simplices on the nose.
+3. **Non-vacuity and determinacy of the hypotheses** (`Paper.Front.unique`). For every `K`:
+   - a `Recipe K` exists;
+   - any two recipes are equal;
+   - for a recipe, any two `Units` are equal. It does not assert that unitors exist; that is part
+     of `bigroupoid`.
 
-A `Recipe K` records the following operations:
+   So the hypotheses of `bigroupoid` are satisfiable for every `K`, and the `R K` of `witnesses` is
+   the recipe of `K`.
+4. **Fixed-shell comparison** (`Paper.Front.shells`). Suppose four tetrahedra `S, Γ, Y_s, Y_l` have
+   the displayed ordered faces. Then `Equal3 Ps Pl ↔ Equal3 F ι`, where `ι.simplex = ρ_t`. The
+   hypotheses are face equations only; the shells need not be chosen fillers.
+5. **An illustration in Mathlib's setting** (`Paper.horns`). This statement is about Mathlib's ordinary
+   simplicial sets and `SSet.KanComplex`, not about the native construction. A horn inclusion
+   `Λ[n+1,i] ⟶ Δ[n+1]` has a filler natural under *every* map of Kan complexes (`Paper.Extends`)
+   iff `n = 0`. It illustrates why the native construction states naturality only for strict maps.
+   No selected result relates the two settings.
 
-- composition `mul` and its composition triangle `tau`;
-- inverse `inv` and vertical composition `vert` of 2-cells;
-- left whiskering `wl` and right whiskering `wr`;
-- the associator `assoc`;
-- the auxiliary triangles `U` and `V` and the pentagon front face `front`.
+### The native setting, precisely
 
-Each operation's result must be the chosen filler, or a face of the chosen filler, of an explicitly
-ordered horn. These are the `Takes` and `Row` equations in `Challenge.lean`. A `Units K A` supplies left
-and right unitors, which must also be chosen comparisons.
+A native `SimplicialSet` has a type of `n`-simplices for every `n : Nat`. Its face and degeneracy
+maps are **total functions of a `Nat` index**. The axioms in the structure constrain them only for
+in-range indices, so the values at out-of-range indices are unconstrained.
 
-For a fixed `K`, these equations determine a unique recipe and unique unit data
-(see `recipe_eq` and `units_eq` in `Solution.lean`). This does not cover alternative horn
-orderings or choices of missing index. No selected result identifies the native model
-with Mathlib's Kan-complex interface.
+A native `KanComplex` adds the following:
 
-For every native `K` and its unique recipe, `bigroupoid` proves the following:
+- a filler function `K.fill` for every horn `Horn K n missing` (`missing ≤ n + 1`, all `n ≥ 0`);
+- the specification `fill_spec`.
 
-- **Unitors exist:** `Nonempty (Units K A)`.
-- For every choice of unitors, these statements hold **up to `Equal3`**:
-  - `Equal3` is an equivalence relation on parallel 2-cells;
-  - vertical composition respects `Equal3` and is associative, unital and invertible;
-  - whiskering respects `Equal3` and is functorial;
-  - the unitors are natural, whiskering has its associativity forms, and interchange holds;
-  - the **pentagon** and the **triangle identity** hold;
-  - every edge has an inverse up to 2-cells.
+A native horn supplies a facet for every index `i ≠ missing`. This includes indices `i > n + 1`,
+which no compatibility condition constrains. The chosen filler may depend on these extra facets, and
+`Takes` and `Row` specify them as well.
 
-`Equal3 η θ` means that a single 3-simplex has faces `(ε_b, θ, η, ρ_p)` in that order.
-`Paper.Front.witnesses` supplies the companion data:
+Paths are 1-simplices with fixed endpoints (`PathSpace`). 2-cells `Path2 p q` are 2-simplices with
+faces `p`, `q` and the degenerate edge. `Equal3 η θ` means that a single 3-simplex has faces
+`(ε_b, θ, η, ρ_p)` in this order. Here `ε_b = s₁s₀b` and `ρ_p = s₁p`.
 
-- one fixed recipe for every `K`;
-- for every `K`, explicit 3-simplices whose faces display the mixed-whiskering square;
-- for every `K`, explicit 3-simplices whose faces display the pentagon front face.
+### Three notions that are kept apart
 
-`witnesses` also proves that these 3-simplices are **preserved on the nose by every `Strict` map**, meaning
-every map that sends chosen fillers to chosen fillers.
+- **Chosen fillers** are data (`KanComplex.fill`). A recipe is pinned down by equations on chosen
+  fillers, not by the mere existence of fillers. `unique` concerns only the specified ordered horns.
+  Other horn orders or other choices of missing index are not covered.
+- **Equality of 2-cell classes** is `Equal3`. The bigroupoid laws are not equalities of simplices.
+  Each law is an identification by one 3-simplex with degenerate outer faces.
+- **Natural filler assertions**:
+  - Naturality is asserted only for strict maps, on the nose, for the explicit witness 3-simplices
+    (`witnesses`).
+  - `horns` is an illustration in Mathlib's ordinary-horn setting.
 
-### Three notions that are not interchangeable
+## Background and related work
 
-- **Chosen fillers** are data: `KanComplex.fill` for native complexes and `Choice.fill` for Mathlib
-  simplicial sets. A recipe is pinned down by equations on chosen fillers, not by the mere existence of
-  fillers.
-- **Equality of 2-cell classes** is `Equal3`. The bigroupoid laws are *not* stated as equalities of
-  simplices. They are identifications by one 3-simplex with degenerate outer faces. Three statements
-  depend only on these classes, not on representative simplices:
-  - the `bigroupoid` laws;
-  - `shells`;
-  - the uniqueness part of `comparisons`.
-- **Natural filler assertions** come in two strengths:
-  - Naturality *for strict maps*, which preserve chosen fillers, is proved: `witnesses`, and `Universal`,
-    `Represents` and `Parametric` in `chosen`.
-  - Naturality *under every map of Kan complexes* (`Extends`) is characterized and is mostly **impossible**.
-    `ordinary` shows that it holds exactly for retracts. `horns` shows that a horn inclusion `Λ[n+1,i] → Δ[n+1]`
-    has such a natural filler **iff `n = 0`**.
+The selected statements do not depend on any novelty of the definitions. **No novelty is claimed**
+for the existence of a bigroupoid associated with a space or a Kan complex, nor for fixing fillers
+to obtain fixed compositions. What is checked here is narrower:
 
-## Reusable comparison and coherence principles
+- the stated chosen-horn formulas for the native construction;
+- the bigroupoid laws for exactly those operations, up to `Equal3`;
+- the explicit witness 3-simplices that strict maps preserve.
 
-1. **Fixed-shell comparison** (`Paper.Front.shells`). Suppose four tetrahedra `S, Γ, Y_s, Y_l` have the
-   displayed faces. Then `Equal3 Ps Pl ↔ Equal3 F ι`, where `ι.simplex = ρ_t`. The equivalence holds in
-   any native Kan complex, for arbitrary fixed shells. The hypotheses are face equations only; they do not
-   require the shells to be chosen fillers.
-2. **Defect calculus in any bicategory** (`Paper.faceDefect_equation` and `Paper.defect_propagation`). These
-   hold in any Mathlib `Bicategory`:
-   - Given a schedule equation for the structure isomorphisms and a tetrahedron equation for the 2-cells,
-     the face defects compose to equal composites.
-   - If the two whiskerings are injective on endomorphisms, then any three trivial defects force the
-     fourth to be trivial.
-3. **Comparisons in ordered quasicategories** (`Paper.comparisons`). Suppose `X` satisfies `Ordered`: it is
-   a quasicategory whose left mapping spaces are empty or contractible. Then three facts hold:
-   - its core is Kan;
-   - in every left mapping space of the core, any two 0-simplices are joined by an edge;
-   - any two such edges are compared by a 2-simplex whose face 2 is the source degeneracy.
-4. **Free chosen-filler structures and their obstruction theory** (`Paper.chosen`). Every simplicial set
-   `A` has a free choice structure `F` with a unit `j : A ⟶ F.X`. The theorem proves these properties:
-   - `F` is universal among choice structures under strict maps;
-   - `F` represents strictly natural operations;
-   - `F` is parametric in boundary families;
-   - every boundary fiber is Kan, and it is contractible when `A` is weakly contractible;
-   - every boundary of `F.X` extends iff `A` is weakly contractible (`WeakPoint`);
-   - in dimension 1 the extension condition is `π₀ A` subsingleton;
-   - in dimension `n+2` it is that `π_{n+1}` of `|A|` is trivial at every point.
+No comparison theorem with any of the constructions below is stated or proved.
 
-## Concrete obstructions and their exact scope
+- **T. Nikolaus**, *Algebraic models for higher categories*. Indag. Math. (N.S.) 21 (2011), no. 1–2,
+  52–75, doi:10.1016/j.indag.2010.12.004; arXiv:1003.1342v2. Statement numbers and quotations refer
+  to arXiv v2.
+  - Definition 3.1: an algebraic Kan complex is "a simplicial set X together with a distinguished
+    filler for each horn in X", and "A map of algebraic Kan complexes is a map that sends
+    distinguished fillers to distinguished fillers."
+  - Theorem 3.2(1): the forgetful functor `U_A : AlgKan → sSet` has a left adjoint `F_A` "which is
+    constructed by iteratively attaching n-simplices as fillers for all horns".
+  - §3.2 gives the motivation: an algebraic Kan complex "should have fixed fillers for all horns, and
+    thus fixed compositions and inverses of cells".
+  - Our native `KanComplex` and `Strict` are a different construction in the same spirit, not
+    literally Nikolaus's definitions. They use `Nat`-indexed total face and degeneracy functions with
+    unconstrained out-of-range values, and horns with unconstrained extra facets. No formal
+    comparison with algebraic Kan complexes is made.
+  - The library also contains a free chosen-filler construction on Mathlib simplicial sets. It is
+    not a Comparator target, and no novelty is claimed for it.
+- **J. W. Duskin**, *Simplicial matrices and the nerves of weak n-categories I: nerves of
+  bicategories*. Theory Appl. Categ. 9 (2001), no. 10, 198–308
+  (https://tac.mta.ca/tac/volumes/9/n10/9-10abs.html).
+  - The direction is opposite to ours. Duskin assigns a nerve to a bicategory and characterizes the
+    simplicial sets that arise as nerves of bicategories and of bigroupoids.
+  - Here we go from a native Kan complex with chosen fillers to explicit operations and laws up to
+    `Equal3`.
+- **K. A. Hardie, K. H. Kamps, R. W. Kieboom**, *A homotopy bigroupoid of a topological space*.
+  Appl. Categ. Structures 9 (2001), no. 3, 311–327, Kluwer Academic Publishers,
+  doi:10.1023/A:1011270417127.
+  - They give an explicit description of a homotopy bigroupoid of a topological space.
+  - Here the input is simplicial (a native Kan complex with chosen fillers), and 2-cells are
+    2-simplices compared by `Equal3`.
 
-| Declaration | Exactly what is proved |
-|---|---|
-| `Paper.horns` | A horn inclusion `Λ[n+1,i] ⟶ Δ[n+1]` has a filler natural under all maps of Kan complexes iff `n = 0`. |
-| `Paper.ordinary` | An inclusion has such a natural extension iff it has a retraction. |
-| `Paper.circleExample` | Take the free choice structure on the simplicial circle `Δ[1] ⊔_{∂Δ[1]} Δ[0]`. Every 3-dimensional boundary extends. **One specific** 2-dimensional boundary does not: two degenerate edges at the base point and the loop. |
-| `Paper.noBoundarySummand` | For `Ordered X`, the core of `X` is not isomorphic to `Sing|∂Δ[n+2]| ⨿ Δ[0]`, for any `n`. |
-| `Paper.noSurvival` | For `Ordered X`, no injection exists from `π_{n+1}(S^{n+1})` into `π_{n+1}` of the realized core, at some base point of the sphere. |
-| `Paper.full` | A set `X` admits `F : X → X → X` and `G : (X → X) → X` with `F (G f) = f` for all `f` **iff `X` has exactly one element**. No extensionality or nonemptiness is assumed. |
-| `Paper.separation` | The combinators `I` and `K` are closed, βη-normal, and not βη-convertible. |
-| `Paper.diagonal`, `Paper.retract` | For Kan `X`, a π₀-surjective map `X ⟶ X^X`, or a homotopy section `X^X ⟶ X` of a map `X ⟶ X^X`, exists **iff `X` is contractible to a vertex**. |
+## The five targets grouped by role
 
-`full` says that "full-function" set models are trivial. This release makes **no** claim about non-trivial
-models of that kind.
+All five targets are stated in `Challenge.lean` and proved in `Solution.lean`.
 
-## The 27 targets grouped by role
-
-All 27 targets are stated in `Challenge.lean` and proved in `Solution.lean`.
-
-| Role | Targets | Main hypotheses |
+| Role | Target | Hypotheses |
 |---|---|---|
-| **Coherence of chosen-filler path structures** (native Kan complexes) | `Paper.Front.bigroupoid`, `Paper.Front.witnesses`, `Paper.Front.shells` | `bigroupoid`: any native `K` and its unique `A : Recipe K`. `witnesses`: none (existential); naturality only for `Strict` maps. `shells`: the four ordered `Faces` hypotheses and `ι.simplex = ρ_t`. |
-| **Bicategorical defect calculus** | `Paper.faceDefect_equation`, `Paper.defect_propagation` | Any `Bicategory`. The schedule and tetrahedron equations (`faceDefect_equation`); injective whiskerings and one composite equation (`defect_propagation`). |
-| **Free choice structures and obstruction theory** | `Paper.chosen`, `Paper.shapes`, `Paper.circleExample`, `Paper.decorated` | An arbitrary `A : SSet.{0}`. `decorated` adds unused-face decorations and shows that they can change fillers. |
-| **Naturality under all Kan maps** | `Paper.ordinary`, `Paper.horns`, `Paper.diagonal`, `Paper.retract` | Arbitrary `i : A ⟶ B`. Kan `X`. |
-| **Ordered quasicategories and their cores** | `Paper.comparisons`, `Paper.components`, `Paper.positive`, `Paper.noBoundarySummand`, `Paper.noSurvival`, `Paper.boundarySphere`, `Paper.poset`, `Paper.presheaf` | `Ordered X` where stated. `boundarySphere` is unconditional: `S^{n+1} ≃ₜ |∂Δ[n+2]|`. `poset`: an arbitrary partial order. `presheaf`: an arbitrary `S`. |
-| **Realization and singular comparisons** | `Paper.endpoints`, `Paper.singularPaths`, `Paper.singularGroups` | Kan `X` (`endpoints`). An arbitrary topological space `T`. |
-| **λ-calculus side conditions** | `Paper.full`, `Paper.separation`, `Paper.lambdaCarrier` | None beyond the stated data. |
+| Coherence up to `Equal3`, including existence of unitors | `Paper.Front.bigroupoid` | Any native `K` and any `A : Recipe K`. The laws hold for every `u : Units K A`. |
+| Strict witness formulas | `Paper.Front.witnesses` | None (existential over a recipe family `R` and witness families `M`, `P`). Preservation is for `Strict` maps only. |
+| Non-vacuity and determinacy of the recipe; uniqueness of unitors | `Paper.Front.unique` | Any native `K`. |
+| Comparison lemma for `Equal3` | `Paper.Front.shells` | Four ordered `Faces` hypotheses and `ι.simplex = ρ_t`. |
+| Illustration in Mathlib's ordinary-horn setting | `Paper.horns` | Mathlib simplicial sets, any `n` and `i`. |
 
-## Scope
+## What is not claimed
 
-This release does **not** formalize the whole of the authors' manuscript, which is unpublished. It covers
-only the 27 statements above. The `R..` labels in docstrings refer to the authors' internal obligation map.
+This release does **not** formalize the whole of the authors' unpublished manuscript. It claims only
+the five statements above. The `R..` labels in docstrings refer to the authors' internal obligation
+map.
 
-The following parts are proved elsewhere in the source tree but are **not** Comparator targets here, so
-they are not claimed:
+No selected statement constructs a native Kan complex from a Mathlib Kan complex, or relates the two
+settings.
 
-- geometric-realization formulas for realized tracks;
-- the biequivalence to the path bigroupoid;
-- the π₂-torsor description of 2-cell classes;
-- the λ-model and `NG × K(A,2)` example computations;
-- decorated word search.
+**Excluded former targets.** These were targets of the 27-target base commit `8c2b34d`. They are
+kept, with unchanged statements and proofs, in `SideResults.lean`, which `lake build` builds. They
+are not Comparator targets and are not claimed:
 
-Every Comparator target is stated over Mathlib definitions or over the readable definitions in
-`Challenge.lean`. `FrontDefinitions.lean` and `PaperDefinitions.lean` contain the same definitions verbatim
-for the Solution side.
+- `Paper.ordinary`
+- `Paper.full`
+- `Paper.diagonal`
+- `Paper.components`
+- `Paper.positive`
+- `Paper.boundarySphere`
+- `Paper.noBoundarySummand`
+- `Paper.chosen`
+- `Paper.retract`
+- `Paper.comparisons`
+- `Paper.poset`
+- `Paper.shapes`
+- `Paper.circleExample`
+- `Paper.decorated`
+- `Paper.separation`
+- `Paper.lambdaCarrier`
+- `Paper.endpoints`
+- `Paper.singularPaths`
+- `Paper.singularGroups`
+- `Paper.presheaf`
+- `Paper.noSurvival`
+- `Paper.faceDefect_equation`
+- `Paper.defect_propagation`
 
 ## Verification status
 
-**Earlier official local Comparator (not Palomar).** The official `lake comparator` was run on 2026-12-14 on
-exactly these sources, identified by `SHA256SUMS` sha256 `629ec7e3…`. The environment was an isolated
-Linux VM: Debian 13 aarch64, no network, bubblewrap 0.12.0 as an unprivileged user, and the official Lean
-v4.35.0 Linux release. It reported "Your solution is okay!" in four configurations:
+Each check below applies to the **proof inputs**: the 727 files listed in `SHA256SUMS`, which
+include `Challenge.lean`, `Solution.lean`, `comparator.json`, the lakefile, the manifest and the
+toolchain. Each check ran at the commit stated with it. The proof inputs are identical at `b9d9cfb`,
+`8b70dab` and every later commit of this revision, which change only documentation files.
 
-- export mode;
-- `--paranoid` with six kernels: Lean paranoid, lean4lean, nanoda, con-leche, con-ron and the Lean default
-  kernel;
-- full mode, with build and export inside the sandbox;
-- full mode after deleting the project build, so that all 721 project modules were compiled on Linux.
-
-In the cold run the pinned dependency packages were not recompiled. The logs are in the separate evidence
-archive.
-
-**Release-candidate re-verification (not official).** The release candidate was rebuilt on x86_64 Linux
-with the pinned toolchain. The following checks were run, with logs in the evidence archive:
-
-- Challenge compiled in isolation;
-- the negative import test (importing project modules fails);
-- constant-by-constant comparison of everything reachable from the 27 statements;
-- axiom audit;
-- `Lake.Check.compareAt`;
-- kernel replay with `leanchecker`;
-- textual policy checks.
-
-**Palomar's protected checks have not been run.**
+1. **Hosted Palomar preflight, at `8b70dab`: passed.** This is the maintainer-dispatched
+   `palomar-preflight.yml` run, with profile `palomar-standard-v1` and pipeline `e54accd`. It is a
+   predictive mechanical check, not a protected registry verification. It covers no rendering and no
+   editorial review.
+2. **Local checks, at `b9d9cfb`.** These are not Palomar checks. Details and hashes are in
+   `PALOMAR-FORM.md`:
+   - a fresh pinned build;
+   - the official `lake comparator` in export, `--paranoid` and full modes;
+   - a constant comparison;
+   - an axiom audit;
+   - kernel replay;
+   - a local reproduction of the Challenge-render steps.
+3. **Earlier protected Palomar verification, of a different snapshot.** Palomar's mechanical
+   verification and Challenge rendering passed at the 27-target base `8c2b34d`. That run does not
+   cover this snapshot.
+4. **Not run for this snapshot:** Palomar protected verification, protected rendering, editorial
+   review and registration.
 
 ## Build
 
 ```
 lake exe cache get        # Mathlib oleans for the pinned revision
-lake build Challenge Solution
+lake build                # Challenge, Solution and SideResults
 lake comparator --config comparator.json
 ```
 
-Project-only proof modules are listed in `lakefile.toml`.
+The project-only proof modules are listed in `lakefile.toml`.
 
 ## Authorship and AI assistance
 
-The mathematics, the choice of statements and the review are the authors' own. Most of the Lean code was
-written by AI coding agents (including Claude Code) under the authors' direction. See
+The mathematics, the choice of statements and the review are the authors' own. Most of the Lean
+code was written by AI coding agents (including Claude Code) under the authors' direction. See
 `formalization.yaml`.
