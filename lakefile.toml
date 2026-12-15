@@ -1,5 +1,5 @@
 name = "automatic-coherence"
-defaultTargets = ["Challenge", "Solution"]
+defaultTargets = ["Challenge", "Solution", "SideResults"]
 
 [[require]]
 name = "mathlib"
@@ -23,3 +23,6 @@ name = "Challenge"
 
 [[lean_lib]]
 name = "Solution"
+
+[[lean_lib]]
+name = "SideResults"

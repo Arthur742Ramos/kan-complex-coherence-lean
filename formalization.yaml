@@ -1,24 +1,24 @@
 version: "v0.4"
 
 project:
-  name: "Automatic coherence for fixed-filler path structures on Kan complexes"
+  name: "Chosen-horn coherence for Kan complexes with chosen fillers"
   description: >-
-    For every Kan complex with chosen horn fillers (a native simplicial set with a fixed filler
-    function), the unique recipe of path operations fixed by the stated ordered chosen-horn equations
-    (composition, inverse and vertical composition of 2-cells, whiskerings, associator) admits
-    chosen unitors and satisfies all bigroupoid axioms (pentagon, triangle, interchange,
-    naturality, invertibility) up to Equal3, the identification of parallel 2-cells by one
-    3-simplex with degenerate outer faces (Paper.Front.bigroupoid). Companion results:
-    explicit witness tetrahedra preserved by every filler-preserving (strict) map; a
-    fixed-shell comparison lemma; a defect calculus valid in any Mathlib bicategory; free
-    chosen-filler structures on arbitrary simplicial sets with their obstruction theory
-    (boundaries extend iff the input is weakly contractible, with pi_0 and pi_(n+1)
-    criteria); and sharp obstructions: a horn filler natural under all maps of Kan complexes
-    exists only for 1-dimensional horns, a specific boundary in the free structure on the
-    circle does not fill, cores of ordered quasicategories are not Sing of a sphere plus a
-    point, and full-function set models are one-point sets. The 27 statements are given in a
-    Mathlib-only Challenge.lean with readable definitions. The submission does not formalize
-    the whole of the authors' unpublished manuscript.
+    For every Kan complex with chosen horn fillers (a native simplicial set with a fixed
+    filler function), the path operations given by explicitly ordered chosen-horn
+    equations (composition, inverse and vertical composition of 2-cells, whiskerings,
+    associator) exist and are unique, the chosen unitors exist and are unique
+    (Paper.Front.unique), and they satisfy all bigroupoid axioms (pentagon, triangle,
+    interchange, naturality, invertibility) up to Equal3, the identification of parallel
+    2-cells by one 3-simplex with degenerate outer faces (Paper.Front.bigroupoid). For the
+    mixed-whiskering square and the pentagon front face there are explicit witness
+    3-simplices that every filler-preserving (strict) map preserves on the nose
+    (Paper.Front.witnesses). A fixed-shell comparison lemma for Equal3 is included
+    (Paper.Front.shells). Paper.horns explains why naturality is claimed only for strict
+    maps: a horn inclusion has a filler natural under all maps of Kan complexes only in
+    dimension one. Kan complexes with chosen fillers and filler-preserving maps are
+    Nikolaus's algebraic Kan complexes. The definitions and the free construction are
+    background, and no novelty is claimed for them. The five statements are given in a
+    Mathlib-only Challenge.lean with readable definitions.
   authors:
     - "Arthur Freitas Ramos"
     - "David Barros Hulak"
@@ -34,32 +34,57 @@ sources:
     location: "unpublished manuscript (not publicly available at the time of submission)"
     relationship: "formalizes"
     note: >-
-      Only the 27 Comparator targets listed under status.main_results are claimed. The R-row
-      labels in Challenge.lean docstrings refer to the authors' internal obligation map.
+      Only the five Comparator targets listed under status.main_results are claimed. The
+      R-row labels in Challenge.lean docstrings refer to the authors' internal obligation map.
       Nothing in this submission relies on the manuscript for novelty, priority or notability.
     author_endorsement: "participated"
+  - title: "Algebraic models for higher categories"
+    authors: ["Thomas Nikolaus"]
+    type: "article"
+    id: "doi:10.1016/j.indag.2010.12.004"
+    location: "Indagationes Mathematicae (N.S.) 21 (2011), no. 1-2, 52-75; arXiv:1003.1342"
+    relationship: "background"
+    note: >-
+      Definition 3.1 introduces algebraic Kan complexes, which are simplicial sets with a
+      distinguished filler for each horn, and their maps, which send distinguished fillers to
+      distinguished fillers. Theorem 3.2(1), with Proposition 2.2 and Section 2.1, constructs
+      the free algebraic Kan complex by iteratively attaching fillers for all horns, and shows
+      that its unit is a trivial cofibration. The native KanComplex and Strict of this
+      submission present these notions with Nat-indexed faces. Each native horn also carries
+      unconstrained facets at indices beyond n+1. The library's free chosen-filler
+      construction (Paper.chosen, not a Comparator target) formalizes Nikolaus's free
+      construction, and no novelty is claimed for it. Two further library results are not
+      Comparator targets: a parameterized boundary-family representation (Represents,
+      Parametric) and an extra-index (decorated) variant of the free construction.
 
 related_formalizations:
   - id: "https://github.com/leanprover-community/mathlib4"
     relationship: "builds-on"
     note: >-
-      Uses Mathlib's simplicial sets, horns and boundaries, Kan complexes and quasicategories,
-      SSet.toTop / TopCat.toSSet and sSetTopAdj, SSet.Homotopy, homotopy groups and
-      bicategories, at revision 56a005855ea17e0b0958f73ec801ae140b0a1679.
+      Uses Mathlib's simplicial sets, horns and Kan complexes (for Paper.horns), at revision
+      56a005855ea17e0b0958f73ec801ae140b0a1679. The proof development also uses Mathlib's
+      geometric realization, homotopy and bicategory libraries.
 
 classification:
   arxiv: ["math.AT", "math.CT"]
-  msc2020: ["55U10", "18N50", "18N10", "03B40", "68V20"]
+  msc2020: ["55U10", "18N50", "18N10", "68V20"]
 
 status:
   scope: >-
-    comparator.json selects exactly the 27 theorems listed below, stated in Challenge.lean,
-    which imports only Mathlib. Permitted axioms: propext, Quot.sound, Classical.choice.
+    comparator.json selects exactly the five theorems listed below. They are stated in
+    Challenge.lean, which imports only Mathlib. Permitted axioms: propext, Quot.sound,
+    Classical.choice. Of the 27 targets of base commit 8c2b34d, four are kept unchanged
+    and Paper.Front.unique is new. The other 23 are kept, with unchanged statements and
+    proofs, in SideResults.lean. They are built but are not Comparator targets, and they
+    are not claimed by this submission. These are the excluded groups: free chosen-filler
+    structures, naturality under all Kan maps other than Paper.horns, ordered
+    quasicategories, realization comparisons, lambda-calculus side conditions and the
+    bicategorical defect calculus. The whole manuscript is not formalized.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
   main_results:
-    - declaration: "Paper.Front.bigroupoid"
+    - declaration: "Paper.Front.unique"
       file: "Solution.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -71,13 +96,13 @@ status:
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
       literature_dependencies: []
-    - declaration: "Paper.Front.shells"
+    - declaration: "Paper.Front.bigroupoid"
       file: "Solution.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
       literature_dependencies: []
-    - declaration: "Paper.chosen"
+    - declaration: "Paper.Front.shells"
       file: "Solution.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -89,39 +114,6 @@ status:
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
       literature_dependencies: []
-    - declaration: "Paper.faceDefect_equation"
-      file: "Solution.lean"
-      sorry_count: 0
-      axioms: ["propext", "Classical.choice", "Quot.sound"]
-      comparator_config: "comparator.json"
-      literature_dependencies: []
-    - declaration: "Paper.defect_propagation"
-      file: "Solution.lean"
-      sorry_count: 0
-      axioms: ["propext", "Classical.choice", "Quot.sound"]
-      comparator_config: "comparator.json"
-      literature_dependencies: []
-  other_comparator_targets:
-    - "Paper.ordinary"
-    - "Paper.full"
-    - "Paper.diagonal"
-    - "Paper.components"
-    - "Paper.positive"
-    - "Paper.boundarySphere"
-    - "Paper.noBoundarySummand"
-    - "Paper.retract"
-    - "Paper.comparisons"
-    - "Paper.poset"
-    - "Paper.shapes"
-    - "Paper.circleExample"
-    - "Paper.decorated"
-    - "Paper.separation"
-    - "Paper.lambdaCarrier"
-    - "Paper.endpoints"
-    - "Paper.singularPaths"
-    - "Paper.singularGroups"
-    - "Paper.presheaf"
-    - "Paper.noSurvival"
 
 automation:
   methods:
@@ -130,38 +122,55 @@ automation:
       tool_setup: >-
         Proofs and most supporting definitions were written by AI coding agents under the
         direction of the human authors, who chose the mathematical route and the statements.
-        The readable 27-target Challenge surface, its Comparator configuration and the
-        verification were prepared with Claude Code. The exact models and settings were not
-        recorded for every stage.
+        The Challenge surface, its Comparator configuration and the local verification were
+        prepared with Claude Code. The same applies to the focused five-target revision and
+        its new uniqueness target, which reuses the existing private lemmas. The exact models
+        and settings were not recorded for every stage.
   notes: >-
-    Challenge.lean intentionally contains the 27 intentional theorem holes; Solution.lean
-    supplies the proofs. An official lake comparator run (isolated Linux VM, bubblewrap,
-    no network) passed on these exact sources in export, paranoid (six kernels), full and
-    cold full mode on 2026-12-14. This is not a protected Palomar verification, which has
-    not been run.
+    Challenge.lean contains exactly five intentional theorem holes, and Solution.lean
+    supplies the proofs. Palomar's protected mechanical verification and Challenge
+    rendering passed at the 27-target base commit 8c2b34d. That run does not cover this
+    five-target snapshot. For this snapshot, the official lake comparator (bubblewrap
+    sandbox) was run locally in export, paranoid and full mode, together with local
+    constant comparison, axiom audit and kernel replay. No Palomar preflight or protected
+    verification of this snapshot has been run.
 
 fidelity:
   divergences: >-
-    The native recipe is unique for a fixed filler function and the specified ordered horns;
-    alternative orders and missing indices are not covered. Coherence laws are stated up to Equal3 (one 3-simplex with degenerate outer faces), not
-    as equalities of simplices. Naturality is claimed only for strict (chosen-filler
-    preserving) maps; naturality under all maps of Kan complexes is characterized by Paper.ordinary
-    and Paper.horns and fails for horns of dimension at least 2. Paper.full shows full-function set
-    models are one-point; no claim is made about non-trivial models of that kind. Geometric
-    realization formulas, the biequivalence to the path bigroupoid, the pi_2-torsor of 2-cell
-    classes and the worked examples of the manuscript are not Comparator targets.
+    The native recipe is unique for a fixed filler function and the specified ordered horns.
+    Alternative horn orders and alternative missing indices are not covered. Native horns
+    carry facets at every index other than the missing one, including unconstrained indices
+    beyond n+1, and the uniqueness and strictness statements are relative to that
+    convention. Coherence laws are stated up to Equal3 (one 3-simplex with degenerate outer
+    faces), not as equalities of simplices. Naturality is claimed only for strict
+    (chosen-filler preserving) maps; Paper.horns shows that naturality under all maps of Kan
+    complexes fails for horns of dimension at least 2. No selected statement relates native
+    Kan complexes to Mathlib's SSet.KanComplex. Geometric realization formulas, the
+    biequivalence to the path bigroupoid, the pi_2-torsor of 2-cell classes and the side
+    results in SideResults.lean are not Comparator targets.
 
 review:
   status: "author-verified"
   reviewers: ["Arthur Freitas Ramos"]
   notes: >-
-    A separate Claude Code session audited the statement scope against the Challenge and
-    Solution, identifying an overbroad recipe claim that was corrected in the documentation.
+    The automated Palomar editorial review of the 27-target base was followed: the selection
+    was narrowed to the chosen-horn coherence and strict witness results and their
+    immediately connected statements, and Nikolaus's algebraic Kan complexes were added as
+    background. A Claude Code session audited the five statements against the base. The
+    four retained statements are byte-identical to the base, and Paper.Front.unique is new.
     This was an AI-assisted check, not external human review.
 
 alignment:
   namespace: "Paper"
   statements:
+    - source: "Uniqueness of chosen-horn recipes and unitors (obligation R10)"
+      lean: "Paper.Front.unique"
+      module: "Challenge.lean / Solution.lean"
+      status: "proved"
+    - source: "Strict witness 3-simplices (obligations R08-R13)"
+      lean: "Paper.Front.witnesses"
+      module: "Challenge.lean / Solution.lean"
+      status: "proved"
     - source: "Bigroupoid coherence of chosen-filler recipes (Theorem 6.3, first part)"
       lean: "Paper.Front.bigroupoid"
       module: "Challenge.lean / Solution.lean"
@@ -170,15 +179,13 @@ alignment:
       lean: "Paper.Front.shells"
       module: "Challenge.lean / Solution.lean"
       status: "proved"
-    - source: "Free chosen-filler structures and boundary obstruction"
-      lean: "Paper.chosen"
-      module: "Challenge.lean / Solution.lean"
-      status: "proved"
     - source: "Natural horn fillers exist only in dimension one"
       lean: "Paper.horns"
       module: "Challenge.lean / Solution.lean"
       status: "proved"
 
 acknowledgements: >-
-  Builds on Mathlib. AutomaticCoherence/Compat/NNSimplex.lean reproduces definitions from an
-  earlier Mathlib revision (Apache 2.0, authors credited in the file header).
+  Builds on Mathlib. Kan complexes with chosen fillers and their free construction follow
+  T. Nikolaus, Algebraic models for higher categories (2011). The file
+  AutomaticCoherence/Compat/NNSimplex.lean reproduces definitions from an earlier Mathlib
+  revision (Apache 2.0, authors credited in the file header).
