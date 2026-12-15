@@ -3,22 +3,21 @@ version: "v0.4"
 project:
   name: "Chosen-horn coherence for Kan complexes with chosen fillers"
   description: >-
-    For every Kan complex with chosen horn fillers (a native simplicial set with a fixed
-    filler function), the path operations given by explicitly ordered chosen-horn
-    equations (composition, inverse and vertical composition of 2-cells, whiskerings,
-    associator) exist and are unique, the chosen unitors exist and are unique
-    (Paper.Front.unique), and they satisfy all bigroupoid axioms (pentagon, triangle,
-    interchange, naturality, invertibility) up to Equal3, the identification of parallel
+    The setting is a native Kan complex: a Nat-indexed simplicial structure with a fixed filler
+    function for every horn. Path operations (composition, inverse and vertical composition of
+    2-cells, whiskerings, associator) are defined by explicitly ordered chosen-horn equations.
+    For every such recipe, chosen unitors exist, and all bigroupoid axioms (pentagon, triangle,
+    interchange, naturality, invertibility) hold up to Equal3. Equal3 identifies parallel
     2-cells by one 3-simplex with degenerate outer faces (Paper.Front.bigroupoid). For the
-    mixed-whiskering square and the pentagon front face there are explicit witness
-    3-simplices that every filler-preserving (strict) map preserves on the nose
-    (Paper.Front.witnesses). A fixed-shell comparison lemma for Equal3 is included
-    (Paper.Front.shells). Paper.horns explains why naturality is claimed only for strict
-    maps: a horn inclusion has a filler natural under all maps of Kan complexes only in
-    dimension one. Kan complexes with chosen fillers and filler-preserving maps are
-    Nikolaus's algebraic Kan complexes. The definitions and the free construction are
-    background, and no novelty is claimed for them. The five statements are given in a
-    Mathlib-only Challenge.lean with readable definitions.
+    mixed-whiskering square and the pentagon front face there are explicit witness 3-simplices
+    that every filler-preserving (strict) map preserves on the nose (Paper.Front.witnesses).
+    Paper.Front.unique shows that the hypotheses are non-vacuous and determined: a recipe exists
+    for every native Kan complex, it is unique, and unitors are unique. Paper.Front.shells is a
+    fixed-shell comparison lemma for Equal3. Paper.horns, stated for Mathlib's ordinary simplicial
+    sets, illustrates why naturality is stated only for strict maps. No novelty is claimed for
+    the standard bigroupoid structure or for fixing fillers, and no comparison theorem with
+    other constructions is stated. The five statements are given in a Mathlib-only Challenge.lean
+    with readable definitions.
   authors:
     - "Arthur Freitas Ramos"
     - "David Barros Hulak"
@@ -34,36 +33,52 @@ sources:
     location: "unpublished manuscript (not publicly available at the time of submission)"
     relationship: "formalizes"
     note: >-
-      Only the five Comparator targets listed under status.main_results are claimed. The
-      R-row labels in Challenge.lean docstrings refer to the authors' internal obligation map.
-      Nothing in this submission relies on the manuscript for novelty, priority or notability.
+      Only the five Comparator targets listed under status.main_results are claimed. The R-row
+      labels in Challenge.lean docstrings refer to the authors' internal obligation map. Nothing
+      in this submission relies on the manuscript for novelty, priority or notability.
     author_endorsement: "participated"
   - title: "Algebraic models for higher categories"
     authors: ["Thomas Nikolaus"]
     type: "article"
-    id: "doi:10.1016/j.indag.2010.12.004"
-    location: "Indagationes Mathematicae (N.S.) 21 (2011), no. 1-2, 52-75; arXiv:1003.1342"
+    id: "arXiv:1003.1342v2"
+    location: "Indagationes Mathematicae (N.S.) 21 (2011), no. 1-2, 52-75, doi:10.1016/j.indag.2010.12.004"
     relationship: "background"
     note: >-
-      Definition 3.1 introduces algebraic Kan complexes, which are simplicial sets with a
-      distinguished filler for each horn, and their maps, which send distinguished fillers to
-      distinguished fillers. Theorem 3.2(1), with Proposition 2.2 and Section 2.1, constructs
-      the free algebraic Kan complex by iteratively attaching fillers for all horns, and shows
-      that its unit is a trivial cofibration. The native KanComplex and Strict of this
-      submission present these notions with Nat-indexed faces. Each native horn also carries
-      unconstrained facets at indices beyond n+1. The library's free chosen-filler
-      construction (Paper.chosen, not a Comparator target) formalizes Nikolaus's free
-      construction, and no novelty is claimed for it. Two further library results are not
-      Comparator targets: a parameterized boundary-family representation (Represents,
-      Parametric) and an extra-index (decorated) variant of the free construction.
+      Statement numbers refer to arXiv v2. Definition 3.1: an algebraic Kan complex is a
+      simplicial set together with a distinguished filler for each horn, and a map of algebraic
+      Kan complexes sends distinguished fillers to distinguished fillers. Theorem 3.2(1): the
+      forgetful functor to simplicial sets has a left adjoint, constructed by iteratively
+      attaching n-simplices as fillers for all horns. The native KanComplex and Strict of this
+      submission are a different construction in the same spirit, and no formal comparison is
+      made. They use Nat-indexed total face and degeneracy functions with unconstrained
+      out-of-range values, and horns with unconstrained extra facets.
+  - title: "Simplicial matrices and the nerves of weak n-categories I: nerves of bicategories"
+    authors: ["John W. Duskin"]
+    type: "article"
+    location: "Theory and Applications of Categories 9 (2001), no. 10, 198-308, https://tac.mta.ca/tac/volumes/9/n10/9-10abs.html"
+    relationship: "background"
+    note: >-
+      Duskin assigns a nerve to a bicategory and characterizes the simplicial sets that are
+      nerves of bicategories and of bigroupoids. This submission goes the other way, from a
+      native Kan complex with chosen fillers to explicit operations and laws up to Equal3. No
+      comparison theorem is stated.
+  - title: "A homotopy bigroupoid of a topological space"
+    authors: ["K. A. Hardie", "K. H. Kamps", "R. W. Kieboom"]
+    type: "article"
+    id: "doi:10.1023/A:1011270417127"
+    location: "Applied Categorical Structures 9 (2001), no. 3, 311-327 (Kluwer Academic Publishers)"
+    relationship: "background"
+    note: >-
+      This article gives an explicit description of a homotopy bigroupoid of a topological
+      space. Here the input is simplicial, and 2-cells are 2-simplices compared by Equal3. No
+      novelty is claimed for the existence of a bigroupoid, and no comparison theorem is stated.
 
 related_formalizations:
   - id: "https://github.com/leanprover-community/mathlib4"
     relationship: "builds-on"
     note: >-
       Uses Mathlib's simplicial sets, horns and Kan complexes (for Paper.horns), at revision
-      56a005855ea17e0b0958f73ec801ae140b0a1679. The proof development also uses Mathlib's
-      geometric realization, homotopy and bicategory libraries.
+      56a005855ea17e0b0958f73ec801ae140b0a1679.
 
 classification:
   arxiv: ["math.AT", "math.CT"]
@@ -73,18 +88,19 @@ status:
   scope: >-
     comparator.json selects exactly the five theorems listed below. They are stated in
     Challenge.lean, which imports only Mathlib. Permitted axioms: propext, Quot.sound,
-    Classical.choice. Of the 27 targets of base commit 8c2b34d, four are kept unchanged
-    and Paper.Front.unique is new. The other 23 are kept, with unchanged statements and
-    proofs, in SideResults.lean. They are built but are not Comparator targets, and they
-    are not claimed by this submission. These are the excluded groups: free chosen-filler
-    structures, naturality under all Kan maps other than Paper.horns, ordered
-    quasicategories, realization comparisons, lambda-calculus side conditions and the
-    bicategorical defect calculus. The whole manuscript is not formalized.
+    Classical.choice. The following former targets of base commit 8c2b34d are kept unchanged in
+    SideResults.lean. They are not Comparator targets and are not claimed: Paper.ordinary,
+    Paper.full, Paper.diagonal, Paper.components, Paper.positive, Paper.boundarySphere,
+    Paper.noBoundarySummand, Paper.chosen, Paper.retract, Paper.comparisons, Paper.poset,
+    Paper.shapes, Paper.circleExample, Paper.decorated, Paper.separation,
+    Paper.lambdaCarrier, Paper.endpoints, Paper.singularPaths, Paper.singularGroups,
+    Paper.presheaf, Paper.noSurvival, Paper.faceDefect_equation, Paper.defect_propagation.
+    The whole manuscript is not formalized.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
   main_results:
-    - declaration: "Paper.Front.unique"
+    - declaration: "Paper.Front.bigroupoid"
       file: "Solution.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -96,7 +112,7 @@ status:
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
       literature_dependencies: []
-    - declaration: "Paper.Front.bigroupoid"
+    - declaration: "Paper.Front.unique"
       file: "Solution.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -122,57 +138,59 @@ automation:
       tool_setup: >-
         Proofs and most supporting definitions were written by AI coding agents under the
         direction of the human authors, who chose the mathematical route and the statements.
-        The Challenge surface, its Comparator configuration and the local verification were
-        prepared with Claude Code. The same applies to the focused five-target revision and
-        its new uniqueness target, which reuses the existing private lemmas. The exact models
-        and settings were not recorded for every stage.
+        Claude Code prepared the Challenge surface, its Comparator configuration and the local
+        verification. It also prepared the five-target revision, including the uniqueness target,
+        which reuses existing private lemmas. The exact models and settings were not recorded for
+        every stage.
   notes: >-
-    Challenge.lean contains exactly five intentional theorem holes, and Solution.lean
-    supplies the proofs. Palomar's protected mechanical verification and Challenge
-    rendering passed at the 27-target base commit 8c2b34d. That run does not cover this
-    five-target snapshot. For this snapshot, the official lake comparator (bubblewrap
-    sandbox) was run locally in export, paranoid and full mode, together with local
-    constant comparison, axiom audit and kernel replay. No Palomar preflight or protected
-    verification of this snapshot has been run.
+    Challenge.lean contains exactly five intentional theorem holes, and Solution.lean supplies
+    the proofs. The checks below apply to the proof inputs listed in SHA256SUMS. Those inputs are
+    identical at commits b9d9cfb and 8b70dab and in every later documentation-only commit of
+    this revision. At 8b70dab, a maintainer-dispatched hosted Palomar preflight
+    (palomar-standard-v1, pipeline e54accd) passed. It is a predictive mechanical check, not a
+    protected verification, and it covers no rendering and no editorial review. At b9d9cfb, the
+    official lake comparator passed locally (bubblewrap sandbox) in export, paranoid and full
+    mode, with local constant comparison, axiom audit and kernel replay. Palomar's protected
+    mechanical verification and rendering passed only for the different 27-target base commit
+    8c2b34d. Protected verification of this snapshot has not been run.
 
 fidelity:
   divergences: >-
     The native recipe is unique for a fixed filler function and the specified ordered horns.
-    Alternative horn orders and alternative missing indices are not covered. Native horns
-    carry facets at every index other than the missing one, including unconstrained indices
-    beyond n+1, and the uniqueness and strictness statements are relative to that
-    convention. Coherence laws are stated up to Equal3 (one 3-simplex with degenerate outer
-    faces), not as equalities of simplices. Naturality is claimed only for strict
-    (chosen-filler preserving) maps; Paper.horns shows that naturality under all maps of Kan
-    complexes fails for horns of dimension at least 2. No selected statement relates native
-    Kan complexes to Mathlib's SSet.KanComplex. Geometric realization formulas, the
-    biequivalence to the path bigroupoid, the pi_2-torsor of 2-cell classes and the side
-    results in SideResults.lean are not Comparator targets.
+    Alternative horn orders and alternative missing indices are not covered. Native face and
+    degeneracy functions are total in a Nat index, with unconstrained out-of-range values.
+    Native horns carry facets at every index other than the missing one, including
+    unconstrained indices beyond n+1. The uniqueness and strictness statements are relative to
+    these conventions. Coherence laws are stated up to Equal3, not as equalities of simplices.
+    Naturality is claimed only for strict (chosen-filler preserving) maps. Paper.horns is a
+    statement about Mathlib's ordinary simplicial sets, not about the native construction. No
+    selected statement relates native Kan complexes to Mathlib's SSet.KanComplex.
 
 review:
   status: "author-verified"
   reviewers: ["Arthur Freitas Ramos"]
   notes: >-
-    The automated Palomar editorial review of the 27-target base was followed: the selection
-    was narrowed to the chosen-horn coherence and strict witness results and their
-    immediately connected statements, and Nikolaus's algebraic Kan complexes were added as
-    background. A Claude Code session audited the five statements against the base. The
-    four retained statements are byte-identical to the base, and Paper.Front.unique is new.
-    This was an AI-assisted check, not external human review.
+    The automated Palomar editorial review of the 27-target base was followed. The selection was
+    narrowed to the chosen-horn coherence and strict witness results and their immediately
+    connected statements, and related work was added as background. A Claude Code session
+    audited the five statements against the base: the four retained statements are
+    byte-identical, and Paper.Front.unique is new. An independent AI-assisted review then found
+    documentation issues, which were corrected without changing any proof input. This is not
+    external human review.
 
 alignment:
   namespace: "Paper"
   statements:
-    - source: "Uniqueness of chosen-horn recipes and unitors (obligation R10)"
-      lean: "Paper.Front.unique"
+    - source: "Bigroupoid coherence of chosen-filler recipes (Theorem 6.3, first part)"
+      lean: "Paper.Front.bigroupoid"
       module: "Challenge.lean / Solution.lean"
       status: "proved"
     - source: "Strict witness 3-simplices (obligations R08-R13)"
       lean: "Paper.Front.witnesses"
       module: "Challenge.lean / Solution.lean"
       status: "proved"
-    - source: "Bigroupoid coherence of chosen-filler recipes (Theorem 6.3, first part)"
-      lean: "Paper.Front.bigroupoid"
+    - source: "Existence and uniqueness of chosen-horn recipes, uniqueness of unitors (obligation R10)"
+      lean: "Paper.Front.unique"
       module: "Challenge.lean / Solution.lean"
       status: "proved"
     - source: "Fixed-shell comparison (Lemma B.1)"
@@ -185,7 +203,5 @@ alignment:
       status: "proved"
 
 acknowledgements: >-
-  Builds on Mathlib. Kan complexes with chosen fillers and their free construction follow
-  T. Nikolaus, Algebraic models for higher categories (2011). The file
-  AutomaticCoherence/Compat/NNSimplex.lean reproduces definitions from an earlier Mathlib
-  revision (Apache 2.0, authors credited in the file header).
+  Builds on Mathlib. The file AutomaticCoherence/Compat/NNSimplex.lean reproduces definitions
+  from an earlier Mathlib revision (Apache 2.0, authors credited in the file header).

@@ -1,7 +1,7 @@
 # Palomar submission: exact form values (focused five-target revision)
 
 Use these values when you fill in the Palomar form. Nothing has been submitted to Palomar from this
-revision, and no Palomar preflight has been run on it.
+revision. Palomar protected verification of this snapshot has not been run.
 
 | Field | Value |
 |---|---|
@@ -36,7 +36,26 @@ a file cannot record the hash of the commit that contains it.
 `witnesses`, `bigroupoid`, `shells` and `horns` are byte-identical to their statements at base
 commit `8c2b34d`. The native definitions they use are also byte-identical. `unique` is new.
 
-## Local checks of this snapshot (not Palomar)
+## Which commit each check applies to
+
+Every check below applies to the **proof inputs**: the 727 files listed in `SHA256SUMS`, whose
+hashes are given above. The proof inputs are identical at `b9d9cfb`, at `8b70dab` and at every
+later commit of this revision. Those later commits change only `README.md`, `formalization.yaml`
+and `PALOMAR-FORM.md`, which `SHA256SUMS` does not cover.
+
+## Hosted Palomar preflight, at `8b70dab` (passed; not a protected verification)
+
+[Run 49445762199](https://github.com/Arthur742Ramos/kan-complex-coherence-lean/actions/runs/49445762199)
+was dispatched by the maintainer:
+
+- workflow `palomar-preflight.yml`, profile `palomar-standard-v1`, pipeline `e54accd`;
+- mechanical report: `status: pass`, `stage: complete`, no errors, no warnings;
+- kernels: con-ron and nanoda;
+- licence: MIT detected, matching the declared licence.
+
+It is predictive. It does not include rendering, editorial review or registration.
+
+## Local checks, at `b9d9cfb` (not Palomar)
 
 All checks ran on Linux x86_64 with Lean 4.35.0 (`eb6cafb7`) and Lake 5.0.0.
 
@@ -69,8 +88,10 @@ The exports have these hashes:
 - `Lake.Check.compareAt` and `checkAxioms` succeeded.
 - `leanchecker` kernel replay succeeded.
 - Textual hygiene checks passed, and all 7 negative fixtures were rejected.
-- Palomar's own `formalization.yaml` loader and Lean source-requirements inspection (pipeline commit
-  `e54accd`) report no issues.
+- Palomar's own Lean source-requirements inspection (pipeline commit `e54accd`) reports no issues.
+- Palomar's own `formalization.yaml` loader (pipeline commit `e54accd`) accepts the revised
+  metadata. It was re-run on this documentation revision, with one `formalizes` source and three
+  `background` sources.
 
 **Challenge rendering** (local reproduction of the render pipeline's core steps):
 
@@ -84,9 +105,6 @@ The exports have these hashes:
 - The rendered `Challenge/index.html` is 1,030,823 bytes.
 - Palomar's cgroup-supervised `execute` stage could not run in this container (cgroup v1 memory
   controller), so this is not Palomar's own render run.
-
-The proof inputs listed in `SHA256SUMS` were verified at commit `b9d9cfb`. Later commits on this
-branch change only documentation files that `SHA256SUMS` does not cover.
 
 ## Earlier verification of other snapshots
 
@@ -111,8 +129,9 @@ branch change only documentation files that `SHA256SUMS` does not cover.
 
 ## One-line summary
 
-For every Kan complex with chosen horn fillers, the explicitly ordered chosen-horn equations
-determine unique path operations and unitors. These operations satisfy all bigroupoid axioms up to
-Equal3, the identification of parallel 2-cells by one 3-simplex with degenerate outer faces. The
+For every native Kan complex with chosen horn fillers, the path operations given by explicitly
+ordered chosen-horn equations admit chosen unitors and satisfy all bigroupoid axioms up to Equal3,
+the identification of parallel 2-cells by one 3-simplex with degenerate outer faces. These
+operations exist and are unique, which shows the hypotheses are not vacuous. The
 mixed-whiskering square and the pentagon front face have explicit witness 3-simplices that every
 filler-preserving (strict) map preserves on the nose.
