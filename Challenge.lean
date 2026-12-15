@@ -174,8 +174,14 @@ unitors uniquely. In particular the recipe `R K` of `witnesses` is the only reci
 theorem unique (K : KanComplex) :
     Nonempty (Recipe K) ∧ (∀ A B : Recipe K, A = B) ∧ ∀ (A : Recipe K) (u v : Units K A), u = v := by sorry
 
-/-- R08–13. Both faces use the precise chosen horns above, for every choice,
-including choices sensitive to the otherwise unused facets. -/
+/-- R08–13. There exist a recipe family `R` and families of tetrahedra `M` and `P`, for the
+mixed-whiskering diagram and the pentagon front face respectively, whose ordered faces are
+prescribed relative to the chosen-horn recipe `R K`; and every `Strict` map preserves the
+supplied families `M` and `P` exactly. The recipe operations appearing in these faces are
+given by the explicit chosen-horn equations of `Recipe`, for every filler function, including
+ones sensitive to the otherwise unused facets. The witness tetrahedra are only required to have
+the prescribed faces: no chosen-filler equation is imposed on `M` or `P` themselves, they are
+not asserted to be unique, and no naturality under arbitrary (non-`Strict`) maps is asserted. -/
 theorem witnesses :
     ∃ (R : ∀ K, Recipe K)
       (M : ∀ (K : KanComplex) {a b c d}, K.PathSpace a b → ∀ {q t : K.PathSpace b c},
@@ -201,9 +207,9 @@ theorem witnesses :
         (r : K.PathSpace c d) (s : K.PathSpace d e),
         P L (F.edge p) (F.edge q) (F.edge r) (F.edge s) = F.map 3 (P K p q r s) := by sorry
 
-/-- R10, R19–R21, R26–R27 (T6.3, first part). For every native Kan complex, the chosen
-recipes and the (existing, unique) chosen unitors satisfy every bicategory axiom up to `Equal3`; 2-cells are invertible
-by the chosen inverse and every edge is invertible up to 2-cells, so this is a bigroupoid. -/
+/-- R10, R19–R21, R26–R27 (T6.3, first part). For each recipe on a native Kan complex, chosen unitors exist.
+For every such choice of unitors the stated laws hold up to `Equal3`. The chosen inverse
+inverts 2-cells, and every edge is invertible up to 2-cells. See `unique` for uniqueness. -/
 theorem bigroupoid (K : KanComplex) (A : Recipe K) :
     Nonempty (Units K A) ∧ ∀ u : Units K A,
     (∀ {a b} {p q : K.PathSpace a b}, Equivalence (Equal3 K (p := p) (q := q))) ∧
@@ -278,8 +284,8 @@ def Extends (A B : SSet.{u}) (i : A ⟶ B) : Prop :=
     ∀ (X : SSet.{u}) [KanComplex X] (x : A ⟶ X), i ≫ w X x = x
 
 /-- R07. A horn inclusion `Λ[n+1,i] ⟶ Δ[n+1]` has a filler natural under every map of Kan
-complexes (`Extends`) exactly when `n = 0`. Compare `Paper.Front.witnesses`, whose naturality
-is asserted only for `Strict` (chosen-filler preserving) maps. -/
+complexes (`Extends`) exactly when `n = 0`. In contrast, `Paper.Front.witnesses` asserts exact preservation
+of the supplied witness families under `Strict` (chosen-filler preserving) maps. -/
 theorem horns (n : ℕ) (i : Fin (n+2)) :
     Extends (Λ[n+1,i] : SSet.{u}) Δ[n+1] Λ[n+1,i].ι ↔ n = 0 := by sorry
 
